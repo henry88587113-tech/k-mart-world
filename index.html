@@ -230,6 +230,38 @@ main{padding:10px 12px 0;flex:1 0 auto;display:flex;flex-direction:column;min-he
 .install-cta i{font-style:normal;font-size:11px;color:#b9e8d6}
 .install-cta .ar{font-size:20px;color:#ffd23f;flex:none;position:relative;z-index:1}
 
+
+/* guide video */
+.guide-cta{
+  margin-top:10px;display:flex;align-items:center;gap:11px;width:100%;text-align:left;font:inherit;
+  background:linear-gradient(135deg,#2a1236,#1a0b22);color:#fff;
+  border:1px solid rgba(255,120,180,.42);border-radius:15px;padding:11px 12px;
+  box-shadow:0 10px 22px -14px #000,inset 0 0 0 1px rgba(255,255,255,.05);
+  position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease;
+}
+.guide-cta::after{
+  content:'';position:absolute;right:-24px;top:-30px;width:96px;height:96px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,120,180,.42),transparent 70%);pointer-events:none;
+}
+.guide-cta:active{transform:scale(.985)}
+.guide-cta .ic{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:20px;flex:none;
+  background:rgba(255,120,180,.16);border:1px solid rgba(255,120,180,.35);
+}
+.guide-cta .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.guide-cta b{font-family:var(--font-d);font-size:16px;font-weight:400;letter-spacing:.2px;color:#fff}
+.guide-cta i{font-style:normal;font-size:11px;color:#f0c4dc}
+.guide-cta .ar{font-size:15px;color:#ff9ec4;flex:none;position:relative;z-index:1}
+.guide-wrap{display:flex;flex-direction:column;gap:9px}
+.guide-video{
+  width:100%;max-height:58dvh;border-radius:14px;background:#07100d;display:block;
+  box-shadow:0 12px 26px -18px #000;
+}
+.guide-row{display:flex;gap:8px}
+.guide-row .btn{flex:1}
+.guide-cap{font-size:11px;color:var(--muted);text-align:center;line-height:1.4}
+
 /* install guide sheet */
 .ins-lead{font-size:11.5px;color:var(--ink2);line-height:1.55;margin:0 0 10px}
 .ins-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
@@ -910,6 +942,7 @@ var STR = {
     again:'같은 목표 재도전', home:'홈으로', newMission:'새 목표 뽑기',
     reroll:'다시 뽑기', rerollHint:'매 판 새 금액 · 눌러서 다시 뽑기',
     install:'앱 다운로드', installSub:'무료 · 오프라인에서도',
+    guide:'30초 가이드 영상', guideSub:'실제 플레이 화면으로 바로 배우기', guideSound:'소리 켜기', guideCap:'실제 플레이 화면 · 한국어 안내 + 영어 자막', guideClose:'닫기',
     installOk:'설치 중… 홈 화면의 K·MART 아이콘을 확인하세요.',
     installAlready:'이미 앱처럼 쓰고 계세요. 잘 쓰고 있어요!',
     installFail:'설치를 취소했어요. 언제든 다시 누르면 됩니다.', installClose:'알겠어요',
@@ -959,6 +992,7 @@ var STR = {
     again:'Retry same target', home:'Home', newMission:'New random target',
     reroll:'Roll again', rerollHint:'A fresh amount every game · tap to reroll',
     install:'Install App', installSub:'Free · works offline',
+    guide:'Watch 30s guide', guideSub:'Learn from the real gameplay', guideSound:'Sound on', guideCap:'Real gameplay · Korean narration with English subtitles', guideClose:'Close',
     installOk:'Installing… look for the K·MART icon on your home screen.',
     installAlready:'You are already using it as an app. Enjoy!',
     installFail:'Installation was cancelled. You can try again any time.', installClose:'Got it',
@@ -1008,6 +1042,7 @@ var STR = {
     again:'同じ目標で再挑戦', home:'ホーム', newMission:'新しい目標を引く',
     reroll:'引き直す', rerollHint:'毎回新しい金額・タップで引き直し',
     install:'アプリを入れる', installSub:'無料・オフラインでも',
+    guide:'30秒ガイド動画', guideSub:'実際のプレイ画面でかんたんに', guideSound:'音を出す', guideCap:'実際のプレイ画面 · 韓国語ナレーション＋英語字幕', guideClose:'閉じる',
     installOk:'インストール中…ホーム画面のK·MARTアイコンを確認してください。',
     installAlready:'もうアプリとして使えています。そのままどうぞ！',
     installFail:'インストールをキャンセルしました。いつでももう一度押せます。', installClose:'わかりました',
@@ -1057,6 +1092,7 @@ var STR = {
     again:'Repetir el mismo objetivo', home:'Inicio', newMission:'Nuevo objetivo aleatorio',
     reroll:'Volver a tirar', rerollHint:'Importe nuevo cada partida · toca para repetir',
     install:'Instalar app', installSub:'Gratis · sin conexión',
+    guide:'Guía en 30 s', guideSub:'Aprende con la partida real', guideSound:'Activar sonido', guideCap:'Partida real · narración en coreano con subtítulos en inglés', guideClose:'Cerrar',
     installOk:'Instalando… busca el icono de K·MART en tu pantalla de inicio.',
     installAlready:'Ya la estás usando como app. ¡Disfruta!',
     installFail:'Instalación cancelada. Puedes intentarlo otra vez.', installClose:'Entendido',
@@ -2132,6 +2168,12 @@ if (typeof window !== 'undefined') window.KMart = KMart;
           '<span class="ar">›</span>' +
         '</button>') +
 
+      '<button class="guide-cta" data-act="guide">' +
+        '<span class="ic">🎬</span>' +
+        '<span class="tx"><b>' + esc(T('guide')) + '</b><i>' + esc(T('guideSub')) + '</i></span>' +
+        '<span class="ar">▶</span>' +
+      '</button>' +
+
       '<div class="modes">' +
         '<button class="mode m-solo" data-act="play:solo">' +
           '<span class="mode-ico">🛒</span>' +
@@ -2690,6 +2732,19 @@ if (typeof window !== 'undefined') window.KMart = KMart;
         '<div class="ins-url">' + esc(T('installUrlHint')) +
           '<a href="https://henry88587113-tech.github.io/k-mart-world/" target="_blank" rel="noopener">henry88587113-tech.github.io/k-mart-world</a></div>' +
         '<div class="sheet-actions"><button class="btn btn-primary" data-act="closeSheet">' + esc(T('installClose')) + '</button></div>';
+    } else if (s === 'guide') {
+      title = T('guide');
+      body = '<div class="guide-wrap">' +
+        '<video id="guideVideo" class="guide-video" controls playsinline autoplay muted preload="auto" ' +
+          'poster="assets/guide-poster.jpg">' +
+          '<source src="https://henry88587113-tech.github.io/k-mart-world/assets/guide.mp4" type="video/mp4">' +
+        '</video>' +
+        '<div class="guide-row">' +
+          '<button class="btn btn-primary" data-act="guideSound">🔊 ' + esc(T('guideSound')) + '</button>' +
+          '<button class="btn" data-act="closeSheet">' + esc(T('guideClose')) + '</button>' +
+        '</div>' +
+        '<div class="guide-cap">' + esc(T('guideCap')) + '</div>' +
+      '</div>';
     } else if (s === 'share') {
       title = T('share');
       var txt = shareText();
@@ -2953,6 +3008,20 @@ if (typeof window !== 'undefined') window.KMart = KMart;
       return;
     }
     if (cmd === 'install') { openInstall(); return; }
+    if (cmd === 'guide') {
+      state.sheet = 'guide';
+      render();
+      var gv = document.getElementById('guideVideo');
+      if (gv) { gv.muted = true; var pr = gv.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      return;
+    }
+    if (cmd === 'guideSound') {
+      var vv = document.getElementById('guideVideo');
+      if (vv) { vv.muted = false; vv.volume = 1; var p2 = vv.play(); if (p2 && p2.catch) p2.catch(function () {}); }
+      var btn = document.querySelector('[data-act="guideSound"]');
+      if (btn) { btn.textContent = '🔊 ' + T('guideSound') + ' ✓'; }
+      return;
+    }
     if (cmd === 'duoNext') {
       state.cart = []; state.peek = null; state.meta = receiptMeta();
       go('shop');
