@@ -260,6 +260,9 @@ main{padding:10px 12px 0;flex:1 0 auto;display:flex;flex-direction:column;min-he
 }
 .guide-row{display:flex;gap:8px}
 .guide-row .btn{flex:1}
+.guide-fallback{display:none;flex-direction:column;gap:9px;background:var(--surface);border:1px dashed var(--line2);border-radius:14px;padding:14px}
+.guide-fallback .gf-msg{font-size:12px;color:var(--ink2);line-height:1.45}
+.guide-fallback .btn{text-decoration:none;display:block;text-align:center}
 .guide-cap{font-size:11px;color:var(--muted);text-align:center;line-height:1.4}
 
 /* install guide sheet */
@@ -942,7 +945,7 @@ var STR = {
     again:'같은 목표 재도전', home:'홈으로', newMission:'새 목표 뽑기',
     reroll:'다시 뽑기', rerollHint:'매 판 새 금액 · 눌러서 다시 뽑기',
     install:'앱 다운로드', installSub:'무료 · 오프라인에서도',
-    guide:'30초 가이드 영상', guideSub:'실제 플레이 화면으로 바로 배우기', guideSound:'소리 켜기', guideCap:'실제 플레이 화면 · 한국어 안내 + 영어 자막', guideClose:'닫기',
+    guide:'30초 가이드 영상', guideSub:'실제 플레이 화면으로 바로 배우기', guideSound:'소리 켜기', guideCap:'실제 플레이 화면 · 한국어 안내 + 영어 자막', guideClose:'닫기', guideOpen:'브라우저에서 영상 열기', guideBlocked:'앱 안에서는 영상이 안 열려요. 브라우저로 열어 주세요.',
     installOk:'설치 중… 홈 화면의 K·MART 아이콘을 확인하세요.',
     installAlready:'이미 앱처럼 쓰고 계세요. 잘 쓰고 있어요!',
     installFail:'설치를 취소했어요. 언제든 다시 누르면 됩니다.', installClose:'알겠어요',
@@ -992,7 +995,7 @@ var STR = {
     again:'Retry same target', home:'Home', newMission:'New random target',
     reroll:'Roll again', rerollHint:'A fresh amount every game · tap to reroll',
     install:'Install App', installSub:'Free · works offline',
-    guide:'Watch 30s guide', guideSub:'Learn from the real gameplay', guideSound:'Sound on', guideCap:'Real gameplay · Korean narration with English subtitles', guideClose:'Close',
+    guide:'Watch 30s guide', guideSub:'Learn from the real gameplay', guideSound:'Sound on', guideCap:'Real gameplay · Korean narration with English subtitles', guideClose:'Close', guideOpen:'Open the video in a browser', guideBlocked:'Video cannot play inside the app. Open it in a browser.',
     installOk:'Installing… look for the K·MART icon on your home screen.',
     installAlready:'You are already using it as an app. Enjoy!',
     installFail:'Installation was cancelled. You can try again any time.', installClose:'Got it',
@@ -1042,7 +1045,7 @@ var STR = {
     again:'同じ目標で再挑戦', home:'ホーム', newMission:'新しい目標を引く',
     reroll:'引き直す', rerollHint:'毎回新しい金額・タップで引き直し',
     install:'アプリを入れる', installSub:'無料・オフラインでも',
-    guide:'30秒ガイド動画', guideSub:'実際のプレイ画面でかんたんに', guideSound:'音を出す', guideCap:'実際のプレイ画面 · 韓国語ナレーション＋英語字幕', guideClose:'閉じる',
+    guide:'30秒ガイド動画', guideSub:'実際のプレイ画面でかんたんに', guideSound:'音を出す', guideCap:'実際のプレイ画面 · 韓国語ナレーション＋英語字幕', guideClose:'閉じる', guideOpen:'ブラウザで動画を開く', guideBlocked:'アプリ内では動画を再生できません。ブラウザで開いてください。',
     installOk:'インストール中…ホーム画面のK·MARTアイコンを確認してください。',
     installAlready:'もうアプリとして使えています。そのままどうぞ！',
     installFail:'インストールをキャンセルしました。いつでももう一度押せます。', installClose:'わかりました',
@@ -1092,7 +1095,7 @@ var STR = {
     again:'Repetir el mismo objetivo', home:'Inicio', newMission:'Nuevo objetivo aleatorio',
     reroll:'Volver a tirar', rerollHint:'Importe nuevo cada partida · toca para repetir',
     install:'Instalar app', installSub:'Gratis · sin conexión',
-    guide:'Guía en 30 s', guideSub:'Aprende con la partida real', guideSound:'Activar sonido', guideCap:'Partida real · narración en coreano con subtítulos en inglés', guideClose:'Cerrar',
+    guide:'Guía en 30 s', guideSub:'Aprende con la partida real', guideSound:'Activar sonido', guideCap:'Partida real · narración en coreano con subtítulos en inglés', guideClose:'Cerrar', guideOpen:'Abrir el vídeo en el navegador', guideBlocked:'El vídeo no se reproduce dentro de la app. Ábrelo en el navegador.',
     installOk:'Instalando… busca el icono de K·MART en tu pantalla de inicio.',
     installAlready:'Ya la estás usando como app. ¡Disfruta!',
     installFail:'Instalación cancelada. Puedes intentarlo otra vez.', installClose:'Entendido',
@@ -2739,6 +2742,10 @@ if (typeof window !== 'undefined') window.KMart = KMart;
           'poster="assets/guide-poster.jpg">' +
           '<source src="https://henry88587113-tech.github.io/k-mart-world/assets/guide.mp4" type="video/mp4">' +
         '</video>' +
+        '<div class="guide-fallback" id="guideFallback">' +
+          '<div class="gf-msg">🎬 ' + esc(T('guideBlocked')) + '</div>' +
+          '<a class="btn btn-primary" href="https://henry88587113-tech.github.io/k-mart-world/assets/guide.mp4" target="_blank" rel="noopener">▶ ' + esc(T('guideOpen')) + '</a>' +
+        '</div>' +
         '<div class="guide-row">' +
           '<button class="btn btn-primary" data-act="guideSound">🔊 ' + esc(T('guideSound')) + '</button>' +
           '<button class="btn" data-act="closeSheet">' + esc(T('guideClose')) + '</button>' +
@@ -3012,7 +3019,17 @@ if (typeof window !== 'undefined') window.KMart = KMart;
       state.sheet = 'guide';
       render();
       var gv = document.getElementById('guideVideo');
-      if (gv) { gv.muted = true; var pr = gv.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      if (gv) {
+        gv.muted = true; var pr = gv.play(); if (pr && pr.catch) pr.catch(function () {});
+        var showFb = function () {
+          var f = document.getElementById('guideFallback');
+          if (f) { f.style.display = 'flex'; }
+          if (gv) { gv.style.display = 'none'; }
+        };
+        var sr = gv.querySelector('source');
+        if (sr) sr.addEventListener('error', showFb);
+        setTimeout(function () { if (gv.readyState < 2) showFb(); }, 2400);
+      }
       return;
     }
     if (cmd === 'guideSound') {
