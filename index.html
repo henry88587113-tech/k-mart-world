@@ -2112,6 +2112,8 @@ if (typeof window !== 'undefined') window.KMart = KMart;
     Voice.say(t, LOCALE[state.lang], 0.95);
   }
 
+  var GUIDE_URL = 'https://henry88587113-tech.github.io/k-mart-world/assets/guide.mp4';
+
   /* ---------------- HTML pieces ---------------- */
   function fascia() {
     var sfxIco = state.sfx ? '🔊' : '🔇';
@@ -2740,7 +2742,7 @@ if (typeof window !== 'undefined') window.KMart = KMart;
       var guideSteps = '<ol class="ins-steps"><li><span class="n">1</span><span>' + esc(T('how1')) + '</span></li>' +
         '<li><span class="n">2</span><span>' + esc(T('how2')) + '</span></li>' +
         '<li><span class="n">3</span><span>' + esc(T('how3')) + '</span></li></ol>';
-      var openLink = '<a class="btn btn-primary" href="https://henry88587113-tech.github.io/k-mart-world/assets/guide.mp4" target="_blank" rel="noopener">▶ ' + esc(T('guideOpen')) + '</a>';
+      var openLink = '<a class="btn btn-primary" href="' + GUIDE_URL + '" target="_blank" rel="noopener">▶ ' + esc(T('guideOpen')) + '</a>';
       if (window.__MINI__) {
         body = '<div class="guide-wrap">' +
           '<div class="gf-msg" style="margin-bottom:2px">🎬 ' + esc(T('guideBlocked')) + '</div>' +
@@ -2752,7 +2754,7 @@ if (typeof window !== 'undefined') window.KMart = KMart;
         body = '<div class="guide-wrap">' +
           '<video id="guideVideo" class="guide-video" controls playsinline autoplay muted preload="auto" ' +
             'poster="assets/guide-poster.jpg">' +
-            '<source src="https://henry88587113-tech.github.io/k-mart-world/assets/guide.mp4" type="video/mp4">' +
+            '<source src="' + GUIDE_URL + '" type="video/mp4">' +
           '</video>' +
           '<div class="guide-fallback" id="guideFallback">' +
             '<div class="gf-msg">🎬 ' + esc(T('guideBlocked')) + '</div>' + openLink +
