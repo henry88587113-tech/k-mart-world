@@ -683,6 +683,7 @@ main{padding:10px 12px 0;flex:1 0 auto;display:flex;flex-direction:column;min-he
 .ho-t-k{font-family:var(--font-m);font-size:9.5px;letter-spacing:1.4px;color:#9df0cd}
 .ho-t-v{font-family:var(--font-d);font-size:30px;line-height:1.15;margin:3px 0 2px;letter-spacing:-.5px}
 .ho-t-b{font-size:11px;color:#b9e8d6;line-height:1.4}
+.handover .btn{flex:none}
 .sealed{
   display:flex;align-items:center;gap:8px;background:var(--surface);border:1px dashed var(--line2);
   border-radius:12px;padding:10px 14px;font-size:11px;color:var(--ink2);
@@ -2349,9 +2350,8 @@ if (typeof window !== 'undefined') window.KMart = KMart;
     var myMission = b.myMission || state.mission;
     var oppMission = b.oppMission || state.mission;
     var u = state.lang === 'ko' ? '원' : unit();
-    var note = b.draw
-      ? esc(T('draw')) + ' · ' + fmt(b.me.diff) + u + ' = ' + fmt(b.oppRes.diff) + u
-      : esc(b.win ? myName : oppName) + ' · ' + esc(T('closerBy')) + ' (' + fmt(b.me.diff) + u + ' vs ' + fmt(b.oppRes.diff) + u + ')';
+    var gapLine = esc(myName) + ' ' + fmt(b.me.diff) + u + ' · ' + esc(oppName) + ' ' + fmt(b.oppRes.diff) + u;
+    var note = b.draw ? esc(T('draw')) : esc(b.win ? myName : oppName) + ' · ' + esc(T('closerBy'));
     return '<div class="battle">' +
       '<div class="battle-head"><h3>' + (b.mode === 'ai' ? esc(T('playAI')) : esc(T('playDuo'))) + '</h3>' +
         '<span class="vs">' + (b.draw ? 'DRAW' : b.win ? esc(T('win')) : esc(T('lose'))) + '</span></div>' +
@@ -2359,7 +2359,7 @@ if (typeof window !== 'undefined') window.KMart = KMart;
         miniReceipt(b.me, myMission, myName, '🧑', b.win && !b.draw) +
         miniReceipt(b.oppRes, oppMission, oppName, b.opp.avatar || '🦊', oppWin) +
       '</div>' +
-      '<div class="battle-note"><b>' + note + '</b><br>' + esc(T('closerWins')) +
+      '<div class="battle-note"><b>' + note + '</b> · ' + gapLine + '<br>' + esc(T('closerWins')) +
         (b.opp.line ? ' · “' + esc(b.opp.line[state.lang] || b.opp.line.en) + '”' : '') + '</div>' +
     '</div>';
   }
