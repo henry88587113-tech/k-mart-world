@@ -207,6 +207,42 @@ main{padding:10px 12px 0;flex:1 0 auto;display:flex;flex-direction:column;min-he
 .ticket-barcode{width:52px;height:26px;flex:none;opacity:.8;display:block}
 .ticket-hint{font-size:10px;color:#8fd9bb;margin-top:6px;letter-spacing:.2px;text-align:center}
 
+/* ---------------- install the app (PWA) ---------------- */
+.install-cta{
+  margin-top:11px;display:flex;align-items:center;gap:11px;width:100%;text-align:left;font:inherit;
+  background:linear-gradient(135deg,#14352a,#0b241c);color:#f2fff9;
+  border:1px solid rgba(255,210,63,.45);border-radius:15px;padding:11px 12px;
+  box-shadow:0 10px 22px -14px #000,inset 0 0 0 1px rgba(255,255,255,.04);
+  position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease;
+}
+.install-cta::after{
+  content:'';position:absolute;right:-24px;top:-30px;width:96px;height:96px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,210,63,.4),transparent 70%);pointer-events:none;
+}
+.install-cta:active{transform:scale(.985)}
+.install-cta .ic{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:21px;flex:none;
+  background:rgba(255,210,63,.16);border:1px solid rgba(255,210,63,.35);
+}
+.install-cta .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.install-cta b{font-family:var(--font-d);font-size:16px;font-weight:400;letter-spacing:.2px;color:#fff8e6}
+.install-cta i{font-style:normal;font-size:11px;color:#b9e8d6}
+.install-cta .ar{font-size:20px;color:#ffd23f;flex:none;position:relative;z-index:1}
+
+/* install guide sheet */
+.ins-lead{font-size:11.5px;color:var(--ink2);line-height:1.55;margin:0 0 10px}
+.ins-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.ins-steps li{display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.45;color:var(--ink2)}
+.ins-steps .n{
+  width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--mint-l);border:1px solid rgba(0,168,120,.3);color:var(--mint-d);
+  font-family:var(--font-m);font-size:10px;
+}
+.ins-url{margin-top:11px;font-size:10.5px;color:var(--muted);line-height:1.5;border-top:1px dashed var(--line);padding-top:9px}
+.ins-url a{display:block;margin-top:3px;color:var(--mint-d);font-family:var(--font-m);font-size:10.5px;word-break:break-all}
+@media (prefers-color-scheme:dark){.ins-url a,.ins-steps .n{color:var(--mint)}}
+
 .modes{display:flex;flex-direction:column;gap:9px;margin-top:14px}
 .mode{
   display:flex;align-items:center;gap:11px;text-align:left;
@@ -701,6 +737,11 @@ main{padding:10px 12px 0;flex:1 0 auto;display:flex;flex-direction:column;min-he
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#00a878">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="K·MART">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 <div id="app" class="app"></div>
@@ -868,6 +909,11 @@ var STR = {
     closerBy:'더 가까움', diffLabel:'차이',
     again:'같은 목표 재도전', home:'홈으로', newMission:'새 목표 뽑기',
     reroll:'다시 뽑기', rerollHint:'매 판 새 금액 · 눌러서 다시 뽑기',
+    install:'앱 다운로드', installSub:'무료 · 오프라인에서도',
+    installOk:'설치 중… 홈 화면의 K·MART 아이콘을 확인하세요.',
+    installAlready:'이미 앱처럼 쓰고 계세요. 잘 쓰고 있어요!',
+    installFail:'설치를 취소했어요. 언제든 다시 누르면 됩니다.', installClose:'알겠어요',
+    installUrlHint:'브라우저 주소창에 이 주소를 입력해도 됩니다',
     share:'친구에게 자랑하기', shareTitle:'K-편의점 만원 챌린지',
     copy:'복사', copied:'복사했어요!', shareHint:'친구에게 보낼 문장', copyHint:'문장을 길게 누르면 복사할 수 있어요',
     ratingTitle:'이 게임 어땠어요?', rateHint:'별을 눌러 평가해 주세요',
@@ -912,6 +958,11 @@ var STR = {
     closerBy:'closer', diffLabel:'gap',
     again:'Retry same target', home:'Home', newMission:'New random target',
     reroll:'Roll again', rerollHint:'A fresh amount every game · tap to reroll',
+    install:'Install App', installSub:'Free · works offline',
+    installOk:'Installing… look for the K·MART icon on your home screen.',
+    installAlready:'You are already using it as an app. Enjoy!',
+    installFail:'Installation was cancelled. You can try again any time.', installClose:'Got it',
+    installUrlHint:'Or open this address in your browser',
     share:'Show off to a friend', shareTitle:'K-Mart Price Challenge',
     copy:'Copy', copied:'Copied!', shareHint:'Text to send a friend', copyHint:'Press and hold the text to copy it',
     ratingTitle:'How was it?', rateHint:'Tap a star to rate',
@@ -956,6 +1007,11 @@ var STR = {
     closerBy:'より近い', diffLabel:'差',
     again:'同じ目標で再挑戦', home:'ホーム', newMission:'新しい目標を引く',
     reroll:'引き直す', rerollHint:'毎回新しい金額・タップで引き直し',
+    install:'アプリを入れる', installSub:'無料・オフラインでも',
+    installOk:'インストール中…ホーム画面のK·MARTアイコンを確認してください。',
+    installAlready:'もうアプリとして使えています。そのままどうぞ！',
+    installFail:'インストールをキャンセルしました。いつでももう一度押せます。', installClose:'わかりました',
+    installUrlHint:'ブラウザでこのアドレスを開いてもOK',
     share:'友達に自慢する', shareTitle:'Kコンビニ1万ウォンチャレンジ',
     copy:'コピー', copied:'コピーしました', shareHint:'友達に送る文', copyHint:'文を長押しするとコピーできます',
     ratingTitle:'どうだった？', rateHint:'星をタップして評価',
@@ -1000,6 +1056,11 @@ var STR = {
     closerBy:'más cerca', diffLabel:'diferencia',
     again:'Repetir el mismo objetivo', home:'Inicio', newMission:'Nuevo objetivo aleatorio',
     reroll:'Volver a tirar', rerollHint:'Importe nuevo cada partida · toca para repetir',
+    install:'Instalar app', installSub:'Gratis · sin conexión',
+    installOk:'Instalando… busca el icono de K·MART en tu pantalla de inicio.',
+    installAlready:'Ya la estás usando como app. ¡Disfruta!',
+    installFail:'Instalación cancelada. Puedes intentarlo otra vez.', installClose:'Entendido',
+    installUrlHint:'O abre esta dirección en tu navegador',
     share:'Presumir con un amigo', shareTitle:'K-Mart Reto de Precios',
     copy:'Copiar', copied:'¡Copiado!', shareHint:'Texto para enviar', copyHint:'Mantén pulsado el texto para copiarlo',
     ratingTitle:'¿Qué tal?', rateHint:'Toca una estrella',
@@ -1039,6 +1100,63 @@ var ADS = {
     { title:'BattleLingo Coreano', desc:'Aprende coreano compitiendo con jugadores', cta:'Jugar', host:'battlelingo.com', url:'https://battlelingo.com', ico:'⚔️' },
     { title:'MalmunClick', desc:'Habla coreano desde el primer clic', cta:'Abrir', host:'malmoonclick.com', url:'https://malmoonclick.com', ico:'💬' }
   ]
+};
+
+/* ---------------- install guide (PWA) ----------------
+   Shown when the browser gives no install prompt (iOS Safari, in-app browsers). */
+var INSTALL_GUIDE = {
+  ko: {
+    title:'K·MART 앱 설치하기',
+    lead:'홈 화면에 추가하면 전체 화면으로 열리고, 인터넷 없이도 장을 볼 수 있어요.',
+    ios:['Safari 아래쪽 공유 버튼(⬆️ 네모)을 누르세요.',
+         '아래로 내려 “홈 화면에 추가”를 누르세요.',
+         '오른쪽 위 “추가”를 누르면 홈 화면에 K·MART 아이콘이 생깁니다.'],
+    and:['Chrome 오른쪽 위 메뉴(⋮)를 누르세요.',
+         '“앱 설치” 또는 “홈 화면에 추가”를 누르세요.',
+         '“설치”를 누르면 홈 화면에 K·MART 아이콘이 생깁니다.'],
+    app:['지금은 다른 앱 안의 브라우저예요. 오른쪽 위 메뉴(⋮ 또는 ⋯)를 누르세요.',
+         '“브라우저로 열기”(Safari·Chrome)를 고르세요.',
+         '진짜 브라우저에서 “앱 다운로드”를 다시 누르면 설치됩니다.']
+  },
+  en: {
+    title:'Install K·MART',
+    lead:'Add it to your home screen — it opens full screen and works without internet.',
+    ios:['Tap the Share button at the bottom of Safari (⬆️ box with an arrow).',
+         'Scroll down and tap “Add to Home Screen”.',
+         'Tap “Add” (top right) — the K·MART icon appears on your screen.'],
+    and:['Tap the menu button (⋮) at the top right of Chrome.',
+         'Tap “Install app” or “Add to Home screen”.',
+         'Confirm — the K·MART icon appears on your screen.'],
+    app:['You are inside another app’s browser. Tap its menu (⋮ or ⋯) at the top right.',
+         'Choose “Open in browser” (Safari or Chrome).',
+         'Then tap “Install App” once more in the real browser.']
+  },
+  ja: {
+    title:'K·MARTをインストール',
+    lead:'ホーム画面に追加すると全画面で開き、インターネットなしでも遊べます。',
+    ios:['Safari下の共有ボタン（⬆️の四角）をタップ。',
+         '下にスクロールして「ホーム画面に追加」をタップ。',
+         '右上の「追加」をタップするとK·MARTのアイコンができます。'],
+    and:['Chrome右上のメニュー（⋮）をタップ。',
+         '「アプリをインストール」または「ホーム画面に追加」をタップ。',
+         '「インストール」を押すとK·MARTのアイコンができます。'],
+    app:['いまは他のアプリ内ブラウザです。右上のメニュー（⋮または⋯）をタップ。',
+         '「ブラウザで開く」（Safari・Chrome）を選びます。',
+         '本物のブラウザで「アプリを入れる」をもう一度押すとインストールできます。']
+  },
+  es: {
+    title:'Instalar K·MART',
+    lead:'Añádela a tu pantalla de inicio: se abre a pantalla completa y funciona sin internet.',
+    ios:['Toca el botón Compartir abajo en Safari (⬆️ el cuadro con flecha).',
+         'Baja y toca “Añadir a pantalla de inicio”.',
+         'Toca “Añadir” arriba a la derecha: el icono de K·MART aparece en tu pantalla.'],
+    and:['Toca el menú (⋮) arriba a la derecha en Chrome.',
+         'Toca “Instalar app” o “Añadir a pantalla de inicio”.',
+         'Confirma: el icono de K·MART aparece en tu pantalla.'],
+    app:['Estás en el navegador de otra app. Toca su menú (⋮ o ⋯) arriba a la derecha.',
+         'Elige “Abrir en el navegador” (Safari o Chrome).',
+         'Luego toca “Instalar app” otra vez en el navegador real.']
+  }
 };
 
 
@@ -1880,6 +1998,41 @@ if (typeof window !== 'undefined') window.KMart = KMart;
     state.roll = rollMission(state.roll && state.roll.target);
   }
 
+  /* ---------------- install (PWA) ---------------- */
+  var deferredPrompt = null;
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (navigator.standalone === true) return true;
+    } catch (e) {}
+    return false;
+  }
+  function platformKey() {
+    var ua = navigator.userAgent || '';
+    if (/KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER\(inapp|DaumApps|everytime|Twitter|Snapchat/i.test(ua)) return 'app';
+    if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+    return 'and';
+  }
+  function installPack() { return INSTALL_GUIDE[state.lang] || INSTALL_GUIDE.ko; }
+  function openInstall() {
+    if (isStandalone()) { toast(T('installAlready')); return; }
+    if (deferredPrompt) {
+      var dp = deferredPrompt;
+      deferredPrompt = null;
+      try {
+        dp.prompt();
+        if (dp.userChoice && dp.userChoice.then) {
+          dp.userChoice.then(function (r) {
+            if (r && r.outcome === 'dismissed') toast(T('installFail'));
+          }).catch(function () {});
+        }
+        return;
+      } catch (e) { /* fall through to the written guide */ }
+    }
+    state.sheet = 'install';
+    render();
+  }
+
   function catById(id) {
     for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i];
     return CATS[0];
@@ -1971,6 +2124,13 @@ if (typeof window !== 'undefined') window.KMart = KMart;
         '</button>' +
         '<div class="ticket-hint">🎲 ' + esc(T('rerollHint')) + '</div>' +
       '</section>' +
+
+      (isStandalone() ? '' :
+        '<button class="install-cta" data-act="install">' +
+          '<span class="ic">📲</span>' +
+          '<span class="tx"><b>' + esc(T('install')) + '</b><i>' + esc(T('installSub')) + '</i></span>' +
+          '<span class="ar">›</span>' +
+        '</button>') +
 
       '<div class="modes">' +
         '<button class="mode m-solo" data-act="play:solo">' +
@@ -2519,6 +2679,17 @@ if (typeof window !== 'undefined') window.KMart = KMart;
       body = '<p>' + esc(T('quitConfirm')) + '</p>';
       body += '<div class="sheet-actions"><button class="btn" data-act="closeSheet">' + esc(T('no')) + '</button>' +
         '<button class="btn btn-primary" data-act="home">' + esc(T('home')) + '</button></div>';
+    } else if (s === 'install') {
+      var pack = installPack(), key = platformKey(), list = pack[key] || pack.and;
+      var ico = key === 'app' ? '🌐' : key === 'ios' ? '🧭' : '🤖';
+      title = pack.title;
+      body = '<p class="ins-lead">' + ico + ' ' + esc(T('installSub')) + ' · ' + esc(pack.lead) + '</p>' +
+        '<ol class="ins-steps">' + list.map(function (st, i) {
+          return '<li><span class="n">' + (i + 1) + '</span><span>' + esc(st) + '</span></li>';
+        }).join('') + '</ol>' +
+        '<div class="ins-url">' + esc(T('installUrlHint')) +
+          '<a href="https://henry88587113-tech.github.io/k-mart-world/" target="_blank" rel="noopener">henry88587113-tech.github.io/k-mart-world</a></div>' +
+        '<div class="sheet-actions"><button class="btn btn-primary" data-act="closeSheet">' + esc(T('installClose')) + '</button></div>';
     } else if (s === 'share') {
       title = T('share');
       var txt = shareText();
@@ -2781,6 +2952,7 @@ if (typeof window !== 'undefined') window.KMart = KMart;
       render();
       return;
     }
+    if (cmd === 'install') { openInstall(); return; }
     if (cmd === 'duoNext') {
       state.cart = []; state.peek = null; state.meta = receiptMeta();
       go('shop');
@@ -2821,6 +2993,16 @@ if (typeof window !== 'undefined') window.KMart = KMart;
   Voice.load();
   rollHome();
   state.mission = state.roll;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    Sfx.coin();
+    toast(T('installOk'));
+    if (state.screen === 'home') render();
+  });
   render();
 
   /* expose for tests / future integration */

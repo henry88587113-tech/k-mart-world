@@ -1,18 +1,49 @@
 {
-  "name": "K-Mart Price Challenge",
-  "short_name": "K-Mart",
-  "start_url": "./index.html",
+  "name": "K-Mart Price Challenge · K-편의점 가격 챌린지",
+  "short_name": "K·MART",
+  "id": "/k-mart-world/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "background_color": "#0c1512",
   "theme_color": "#00a878",
   "orientation": "portrait",
-  "description": "Hidden prices, real Korean convenience store items, and a receipt that prints the truth.",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "games",
+    "education",
+    "shopping"
+  ],
+  "description": "Hidden prices, real Korean convenience store items, and a receipt that prints the truth. Every game rolls a new target amount.",
   "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
