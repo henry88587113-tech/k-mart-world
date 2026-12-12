@@ -3596,7 +3596,6 @@ if (typeof window !== 'undefined') window.KMart = KMart;
   window.addEventListener('appinstalled', function () {
     deferredPrompt = null;
     Sfx.coin();
-    toast(T('installOk'));
     if (state.screen === 'home') render();
   });
   render();
